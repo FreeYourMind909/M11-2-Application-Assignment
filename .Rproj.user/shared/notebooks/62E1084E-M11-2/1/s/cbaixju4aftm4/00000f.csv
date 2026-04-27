@@ -1,0 +1,24 @@
+"0","# View the structure of the data"
+"0","glimpse(student_ratio)"
+"1","Rows: 5,189"
+"1",""
+"1","
+"
+"1","Columns: 8"
+"1",""
+"1","
+"
+"1","$ edulit_ind    [3m[38;5;246m<chr>[39m[23m ""PTRHC_2""…
+$ indicator     [3m[38;5;246m<chr>[39m[23m ""Lower Se…
+$ country_code  [3m[38;5;246m<chr>[39m[23m ""MRT""[38;5;246m, [39m""M…
+$ country       [3m[38;5;246m<chr>[39m[23m ""Mauritan…
+$ year          [3m[38;5;246m<dbl>[39m[23m 2013[38;5;246m, [39m201…
+$ student_ratio [3m[38;5;246m<dbl>[39m[23m 56.59395[38;5;246m,[39m…
+$ flag_codes    [3m[38;5;246m<chr>[39m[23m [31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mN[39m…
+$ flags         [3m[38;5;246m<chr>[39m[23m [31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mN[39m…"
+"1",""
+"1","
+"
+"0","# Count observations by year"
+"0","student_ratio |>"
+"0","  count(year)"

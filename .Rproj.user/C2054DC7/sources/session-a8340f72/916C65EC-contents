@@ -1,0 +1,543 @@
+---
+title: "M11-2 Application Assignment"
+subtitle: "Introduction to Functional Programming in R"
+author: "Nicole Bewley-Hudson"
+date: "April 26, 2026"
+format:
+  html:
+    self-contained: true
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: false
+    code-tools: true
+    theme: cosmo
+editor: visual
+---
+
+# Overview
+
+This assignment covers fundamental and intermediate R programming concepts, including:
+
+- Conditional statements (if / else)
+- Loops
+- Custom functions
+- Apply-family and map-family functions
+- Data wrangling and visualization using tidyverse
+
+The goal is to not only solve each problem, but also to build reusable and well-organized code for future reference.
+
+# Question 1 
+
+**Prompt:**  
+Create a vector "quantity" and assign 50 to it. If the quantity is greater than 20, your code should print "You sold a lot"; otherwise, print "Not enough for today."
+
+**Answer:** 
+```{r}
+# Create the vector
+quantity <- 50
+
+# Check condition and print result
+if (quantity > 20) {
+  print("You sold a lot")
+} else {
+  print("Not enough for today.")
+}
+```
+
+# Question 2 
+
+**Prompt:**  
+Create a vector "sales" and assign the value 25 to it. If the value is less than 20, your code should print "Not enough for today." If the quantity sold is between 20 and 30 inclusively, print "Average Day." If your sales amount is greater than 30, print out "You had a great day!"
+
+**Answer:**
+```{r}
+# Create the vector
+sales <- 25
+
+# Check conditions and print result
+if (sales < 20) {
+  print("Not enough for today.")
+} else if (sales >= 20 & sales <= 30) {
+  print("Average Day")
+} else {
+  print("You had a great day!")
+}
+```
+
+# Question 3
+
+**Prompt:**  
+Each product has its own category and also the respective tax rate applied to it. Therefore, products in category "A" are taxed by 8%, category "B" by 10%, and category "C" by 20%. Create a vector, "category," and assign a value "A" to the vector. Also, create a vector "price" and assign it 100. Create an if statement that identifies the categories and applies the tax rate to the price of this product. In the end, print the tax rate applied and the final price.
+
+**Answer:**
+```{r}
+# Create the vectors
+category <- "A"
+price <- 100
+
+# Identify the tax rate based on the product category
+if (category == "A") {
+  tax_rate <- 0.08
+} else if (category == "B") {
+  tax_rate <- 0.10
+} else if (category == "C") {
+  tax_rate <- 0.20
+}
+
+# Calculate the final price
+final_price <- price + (price * tax_rate)
+
+# Print the tax rate and final price
+print(paste0(
+  "A tax rate of ", tax_rate * 100,
+  "% is applied. The total price is ",
+  final_price, "."
+))
+```
+
+# Question 4 
+
+**Prompt:**  
+Create a for loop to count the even numbers in a vector q4. This vector must contain the values 2, 5, 3, 9, 8, 11, and 6. Your output must be 3.
+
+**Answer:**
+```{r}
+# Create the vector
+q4 <- c(2, 5, 3, 9, 8, 11, 6)
+
+# Create a counter for even numbers
+even_count <- 0
+
+# Use a for loop to count the even numbers
+for (number in q4) {
+  if (number %% 2 == 0) {
+    even_count <- even_count + 1
+  }
+}
+
+# Print the total number of even numbers
+print(even_count)
+```
+
+# Question 5 
+
+**Prompt:**  
+Create a vector q5 in the range of 1 to 8. For each one of the numbers in the vector, if it is greater than 4 and even, print it. Otherwise, print "Condition not satisfied". Your output must have 8 lines, showing the numbers 6 and 8 in two of the eight lines.
+
+**Answer:**
+```{r}
+# Create the vector
+q5 <- 1:8
+
+# Check each number in the vector
+for (number in q5) {
+  if (number > 4 & number %% 2 == 0) {
+    print(number)
+  } else {
+    print("Condition not satisfied")
+  }
+}
+```
+
+# Question 6
+
+**Prompt:**  
+Create a function called "pow" that takes two arguments: x and y. The first argument is raised to the power of the second one, and prints the result like this: "8 raised to the power of 2 is 64." Lastly, call the function with those values after creating the function.
+
+**Answer:**
+```{r}
+# Create the function
+pow <- function(x, y) {
+  result <- x^y
+  
+  print(paste0(
+    x, " raised to the power of ",
+    y, " is ", result, "."
+  ))
+}
+
+# Call the function
+pow(8, 2)
+```
+
+# Question 7: Apply Family Functions
+
+**Prompt:**  
+This question is about using a family `apply()` function.
+
+## Q7.1
+
+Run this line of code: `df <- data.frame(x = 1:4, y = 5:8, z = 10:13)`. Use the `apply` function to get the mean and sum of each ROW on this dataframe. Add them to the data frame.
+
+**Answer:**
+```{r}
+# Create the data frame
+df <- data.frame(x = 1:4, y = 5:8, z = 10:13)
+
+# Calculate the mean of each row using apply()
+df$row_mean <- apply(df, 1, mean)
+
+# Calculate the sum of each row using apply()
+df$row_sum <- apply(df, 1, sum)
+
+# Print the updated data frame to confirm the new columns were added
+df
+```
+
+## Q7.2
+
+Create a vector called q8 and assign the values 12, 18, and 6. Next, use the apply family and map family functions to calculate the square root of each element.
+
+**Answer:**
+```{r}
+# Create the vector
+q8 <- c(12, 18, 6)
+
+# Use an apply family function to calculate square roots
+sapply(q8, sqrt)
+
+# Use a map family function to calculate square roots
+purrr::map_dbl(q8, sqrt)
+```
+
+## Q7.3
+
+Run this code below: `q9 <- list(A = 1:5, B = 6:20, C = 1)`. Use the apply family and map family functions to calculate the number of components of each element of this list.
+
+**Answer:**
+```{r}
+# Create the list
+q9 <- list(A = 1:5, B = 6:20, C = 1)
+
+# Use an apply family function to calculate the length of each list element
+sapply(q9, length)
+
+# Use a map family function to calculate the length of each list element
+purrr::map_int(q9, length)
+```
+
+## Q7.4
+
+What is the difference between `lapply` and `sapply` functions? Which map functions are similar to them? Consider that you want to calculate the exponentials of three numbers. In this case, which function should you use and why?
+
+**Answer:**
+```{r}
+# lapply() always returns a list, even when the result could be simplified.
+# sapply() tries to simplify the result into a vector or matrix when possible.
+# purrr::map() is similar to lapply() because it returns a list.
+# purrr::map_dbl(), map_int(), map_chr(), and map_lgl()
+# return specific types of vectors.
+#
+# If I want to calculate the exponentials of three numbers,
+# I would use sapply() or purrr::map_dbl() because the output
+# should be numeric. I prefer purrr::map_dbl() because it clearly
+# returns a numeric double vector.
+
+# Create a vector of three numbers
+numbers <- c(1, 2, 3)
+
+# Calculate exponentials using sapply()
+sapply(numbers, exp)
+
+# Calculate exponentials using map_dbl()
+purrr::map_dbl(numbers, exp)
+```
+
+# Question 8 
+
+**Prompt:**  
+This question uses the Tidy Tuesday student-teacher ratio data. The goal is to read the data, explore it, create a chart for 2012, create a reusable chart function, and then use that function for the years 2012 through 2017.
+
+## Q8.1
+
+First, execute the following code to read the data into R and set the global theme.
+
+```{r}
+# Load tidyverse package
+library(tidyverse)
+
+# Set the global chart theme
+theme_set(theme_bw())
+
+# Read the student-teacher ratio data
+student_ratio <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-05-07/student_teacher_ratio.csv"
+)
+
+# Print the data to confirm it loaded correctly
+student_ratio
+```
+
+## Q8.2
+
+Explore the data. Especially count the number of `year`, `indicator`, and `country`, separately.
+
+**Answer:**
+```{r}
+# View the structure of the data
+glimpse(student_ratio)
+
+# Count observations by year
+student_ratio |>
+  count(year)
+
+# Count observations by indicator
+student_ratio |>
+  count(indicator)
+
+# Count observations by country
+student_ratio |>
+  count(country)
+```
+
+## Q8.3
+
+Draw a chart that shows the top and bottom 10 countries in student-teacher ratio for 2012.
+
+**Answer:**
+```{r}
+# Create a data set for the top and bottom 10 countries in 2012
+student_ratio_2012 <- student_ratio |>
+  filter(year == 2012) |>
+  drop_na(student_ratio) |>
+  arrange(student_ratio)
+
+bottom_10_2012 <- student_ratio_2012 |>
+  slice_head(n = 10)
+
+top_10_2012 <- student_ratio_2012 |>
+  slice_tail(n = 10)
+
+top_bottom_2012 <- bind_rows(bottom_10_2012, top_10_2012)
+
+# Print the wrangled data to confirm it worked
+top_bottom_2012
+
+# Draw the chart
+top_bottom_2012 |>
+  mutate(country = reorder(country, student_ratio)) |>
+  ggplot(aes(x = student_ratio, y = country)) +
+  geom_col() +
+  labs(
+    title = "Top and Bottom 10 Countries in Student-Teacher Ratio",
+    subtitle = "Year: 2012",
+    x = "Student-Teacher Ratio",
+    y = "Country"
+  )
+```
+
+## Q8.4
+
+Create a function that allows charts to be drawn by simply entering year information into the function. The year should appear in the chart subtitle.
+
+**Answer:**
+```{r}
+# Create a function to draw the top and bottom 10 countries
+# for a selected year
+student_ratio_chart <- function(selected_year) {
+  
+  year_data <- student_ratio |>
+    filter(year == selected_year) |>
+    drop_na(student_ratio) |>
+    arrange(student_ratio)
+  
+  bottom_10 <- year_data |>
+    slice_head(n = 10)
+  
+  top_10 <- year_data |>
+    slice_tail(n = 10)
+  
+  top_bottom <- bind_rows(bottom_10, top_10)
+  
+  top_bottom |>
+    mutate(country = reorder(country, student_ratio)) |>
+    ggplot(aes(x = student_ratio, y = country)) +
+    geom_col() +
+    labs(
+      title = "Top and Bottom 10 Countries in Student-Teacher Ratio",
+      subtitle = paste("Year:", selected_year),
+      x = "Student-Teacher Ratio",
+      y = "Country"
+    )
+}
+```
+
+## Q8.5
+
+Draw all charts for 2012 through 2017 using the function.
+
+**Answer:**
+```{r}
+# Draw chart for 2012
+student_ratio_chart(2012)
+
+# Draw chart for 2013
+student_ratio_chart(2013)
+
+# Draw chart for 2014
+student_ratio_chart(2014)
+
+# Draw chart for 2015
+student_ratio_chart(2015)
+
+# Draw chart for 2016
+student_ratio_chart(2016)
+
+# Draw chart for 2017
+student_ratio_chart(2017)
+```
+
+# Question 9 
+
+**Prompt:**  
+This question uses animal-related data from the Tidy Tuesday repository. The goal is to read in three data sets, explore them, clean their variable names with a pipeable function, create a pipeable bar chart function, and use that function to create two charts from each data set.
+
+## Q9
+
+Read the following data in R and be prepared for analysis.
+
+**Answer:**
+```{r}
+# Read the three data sets
+animal_outcomes <- readr::read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-07-21/animal_outcomes.csv"
+)
+
+animal_complaints <- readr::read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-07-21/animal_complaints.csv"
+)
+
+brisbane_complaints <- readr::read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-07-21/brisbane_complaints.csv"
+)
+
+# Print each data set to confirm they loaded correctly
+animal_outcomes
+animal_complaints
+brisbane_complaints
+```
+
+## Q9.1
+
+Briefly take a look at each data set. Some variables are lowercase while others are uppercase, and some variable names consist of more than one word.
+
+**Answer:**
+```{r}
+# Explore each data set
+glimpse(animal_outcomes)
+glimpse(animal_complaints)
+glimpse(brisbane_complaints)
+
+# View the original column names
+names(animal_outcomes)
+names(animal_complaints)
+names(brisbane_complaints)
+```
+
+## Q9.2
+
+Create a pipeable function that will clean up the variable names across the data sets. Then clean them using the function and reassign the data sets to the same names to overwrite them.
+
+**Answer:**
+```{r}
+# Create a pipeable function to clean variable names
+clean_names_pipe <- function(data) {
+  data |>
+    janitor::clean_names()
+}
+
+# Clean names and overwrite the original data sets
+animal_outcomes <- animal_outcomes |>
+  clean_names_pipe()
+
+animal_complaints <- animal_complaints |>
+  clean_names_pipe()
+
+brisbane_complaints <- brisbane_complaints |>
+  clean_names_pipe()
+
+# Print names to confirm the variable names were cleaned
+names(animal_outcomes)
+names(animal_complaints)
+names(brisbane_complaints)
+```
+
+## Q9.3
+
+Create a pipeable function that can draw a bar chart showing a count of a variable from any of the three data sets above.
+
+**Answer:**
+```{r}
+# Create a pipeable bar chart function
+count_bar_chart <- function(data, variable) {
+  data |>
+    count({{ variable }}, sort = TRUE) |>
+    drop_na() |>
+    ggplot(aes(x = reorder({{ variable }}, n), y = n)) +
+    geom_col() +
+    coord_flip() +
+    labs(
+      title = paste("Count of", rlang::as_name(enquo(variable))),
+      x = rlang::as_name(enquo(variable)),
+      y = "Count"
+    )
+}
+```
+
+## Q9.4
+
+Using the function, create two bar charts of interest from each data set.
+
+**Answer:**
+```{r}
+# Two charts from animal_outcomes
+animal_outcomes |>
+  count_bar_chart(animal_type)
+
+animal_outcomes |>
+  count_bar_chart(outcome)
+
+# Two charts from animal_complaints
+animal_complaints |>
+  count_bar_chart(animal_type)
+
+animal_complaints |>
+  count_bar_chart(complaint_type)
+
+# Two charts from brisbane_complaints
+brisbane_complaints |>
+  count_bar_chart(animal_type)
+
+brisbane_complaints |>
+  count_bar_chart(category)
+```
+
+# Question 10
+
+**Prompt:**  
+Work with the built-in `airquality` data set. The goal is to create a function that calculates the average Ozone amount for each month. Use nested data and one of the `map()` functions.
+
+**Answer:**
+``` {r}
+# Load required package
+library(tidyverse)
+
+# Create a function to calculate average ozone for a given dataset
+calc_avg_ozone <- function(data) {
+  mean(data$Ozone, na.rm = TRUE)
+}
+
+# Create a function that nests data by month and applies the calculation
+monthly_avg_ozone <- function(data) {
+  data |>
+    group_by(Month) |>
+    nest() |>
+    mutate(avg_ozone = purrr::map_dbl(data, calc_avg_ozone)) |>
+    select(Month, avg_ozone)
+}
+
+# Apply the function to the airquality dataset
+monthly_avg_ozone(airquality)
+```

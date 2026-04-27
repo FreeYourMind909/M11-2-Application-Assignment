@@ -1,0 +1,32 @@
+{
+    "id": "916C65EC",
+    "path": "/cloud/project/M11-2.qmd",
+    "project_path": "M11-2.qmd",
+    "type": "quarto_markdown",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1777267039876.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "rmdVisualMode": "false",
+        "rmdVisualWrapConfigured": "true",
+        "tempName": "Untitled1",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "250,26",
+        "scrollLine": "241",
+        "docOutlineVisible": "1",
+        "rmdVisualCollapsedChunks": "",
+        "rmdVisualModeLocation": "495:317"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1777270722,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1777270722501,
+    "read_only": false,
+    "read_only_alternatives": []
+}

@@ -1,0 +1,10 @@
+"0",""
+"0","animal_outcomes |>"
+"0","  count_bar_chart(outcome_type)"
+"1","[1m[33mError[39m in `count()`:[22m
+[38;5;232m[33m![38;5;232m Must group by variables
+  found in `.data`.
+[31m✖[38;5;232m Column `outcome_type` is not
+  found.[39m
+[90mRun `]8;;x-r-run:rlang::last_trace()rlang::last_trace()]8;;` to see where the error occurred.[39m
+"
